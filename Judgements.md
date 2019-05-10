@@ -1,25 +1,25 @@
-| Rule | Contract | Description |
-|------|----------|-------------|
-| <=U | U U | Subsort relations on `Prop`, `Set`, `Type i` |
-| max-U | U U -> U | Returns the larger sort of the two |
-| <=S | S S | Substage relations (Def. 2.2) |
-| normalize | Δ Γ e -> e | Returns the given expression reduced to normal form |
-| convert | Δ Γ e e | Convertibility between two expressions (by alpha-equivalence, eta-expansion) |
-| subtype | Δ Γ e e | Subtyping rules (Fig. 2.1) |
-| subtype-vector | Δ Γ V Θ Θ | Subtyping rules for a sequence of terms given a sequence of polarities (Fig. 2.1) |
-| valid-polarities | n V | Length of polarities is the same as the number of parameters `n` |
-| valid-parameters | Δ n t t | Parameters of inductive type and constructor match in length and type |
-| valid-constructors | Δ Γ | Type of constructors are valid |
-| wf | Δ Γ | Global declarations are well-formed, i.e. inductive constructions are valid |
-| type-infer | Δ Γ e -> t | Returns the type of the given expression |
-| type-check | Δ Γ e t | Checks that `e` can be assigned type `t` |
-| {pos, neg}-{stage, term} | Δ s e | Positivity/negativity of stage and term variables (Fig. 2.2) |
-| {pos, neg}-{stage, term}-vector | Δ V s Θ | Positivity/negativity of stage and term variables in a sequence of terms given a sequence of polarities (Fig. 2.2) |
-| strict-positivity-cond | Δ Γ D t | Constructor type `t` satisfies positivity for inductive type `D` |
-| occurs-strictly-positively | Δ Γ D t | Inductive type `D` occurs strictly positively in type `t` |
-| nested-positivity-condition | Δ Γ D t | Constructor type `t` of inductive type `D` satisfies nested positivity condition |
-| elimable | Δ D U U | ??? |
-| check-motive | Δ Γ t D Θ e | Given type `t` of the argument to a `case`, inductive type `D` of that argument, parameters `Θ` to `D`, and the type `e` of the `case`, check that the parameter in `e` has type `D` applied to `Θ` |
-| check-methods | Δ Γ D t Θ (e ...) | Given return type `t` of a `case`, inductive type `D` of the argument to the `case`, parameters `Θ` to `D`, and `case` branches `e`, check that `e` has type `<arguments to constructor for D> -> t` |
-| guard | Δ y D f (x ...) e | Guard condition for fixpoint `f` with body `e` |
-| terminates | Δ e | Expression `e` terminates |
+| Rule                              | Contract          | Description |
+|-----------------------------------|-------------------|-------------|
+| <=U                               | U U               | Subsort relations on `Prop`, `Set`, `Type i` |
+| max-U                             | U U -> U          | Returns the larger sort of the two |
+| <=S                               | S S               | Substage relations (Def. 2.2) |
+| normalize                         | Δ Γ e -> e        | Returns the given expression reduced to normal form |
+| convert                           | Δ Γ e e           | Convertibility between two expressions (by alpha-equivalence, eta-expansion) |
+| subtype                           | Δ Γ e e           | Subtyping rules (Fig. 2.1) |
+| subtype-vector                    | Δ Γ V Θ Θ         | Subtyping rules for a sequence of terms given a sequence of polarities (Fig. 2.1) |
+| valid-polarities                  | n V               | Length of polarities is the same as the number of parameters `n` |
+| valid-parameters                  | Δ n t t           | Parameters of inductive type and constructor match in length and type |
+| valid-constructors                | Δ Γ               | Type of constructors are valid |
+| wf                                | Δ Γ               | Global declarations are well-formed, i.e. inductive constructions are valid |
+| type-infer                        | Δ Γ e -> t        | Returns the type of the given expression |
+| type-check                        | Δ Γ e t           | Checks that `e` can be assigned type `t` |
+| {pos, neg}-{stage, term}          | Δ s e             | Positivity/negativity of stage and term variables (Fig. 2.2) |
+| {pos, neg}-{stage, term}-vector   | Δ V s Θ           | Positivity/negativity of stage and term variables in a sequence of terms given a sequence of polarities (Fig. 2.2) |
+| strict-positivity-cond            | Δ Γ D t           | Constructor type `t` satisfies positivity for inductive type `D` |
+| occurs-strictly-positively        | Δ Γ D t           | Inductive type `D` occurs strictly positively in type `t` |
+| nested-positivity-condition       | Δ Γ D t           | Constructor type `t` of inductive type `D` satisfies nested positivity condition |
+| elimable                          | Δ D U U           | ??? |
+| check-motive                      | Δ Γ t D Θ e       | Given type `t` of the argument to a `case`, inductive type `D` of that argument, parameters `Θ` to `D`, and the type `e` of the `case`, check that the parameter in `e` has type `D` applied to `Θ` |
+| check-methods                     | Δ Γ D t Θ (e ...) | Given return type `t` of a `case`, inductive type `D` of the argument to the `case`, parameters `Θ` to `D`, and `case` branches `e`, check that `e` has type `<arguments to constructor for D> -> t` |
+| guard                             | Δ y D f (x ...) e | Guard condition for fixpoint `f` with body `e` |
+| terminates                        | Δ e               | Expression `e` terminates |
