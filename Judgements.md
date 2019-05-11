@@ -1,7 +1,7 @@
 | Rule                              | Contract          | Description |
 |-----------------------------------|-------------------|-------------|
 | <=U                               | U U               | Subsort relations on `Prop`, `Set`, `Type i` |
-| max-U                             | U U -> U          | Returns the larger sort of the two |
+| max-U                             | U U -> U          | Return the larger sort of the two |
 | <=S                               | S S               | Substage relations (Def. 2.2) |
 | normalize                         | Δ Γ e -> e        | Returns the given expression reduced to normal form |
 | convert                           | Δ Γ e e           | Convertibility between two expressions (by alpha-equivalence, eta-expansion) |
@@ -11,7 +11,7 @@
 | valid-parameters                  | Δ n t t           | Parameters of inductive type and constructor match in length and type |
 | valid-constructors                | Δ Γ               | Type of constructors are valid |
 | wf                                | Δ Γ               | Global declarations are well-formed, i.e. inductive constructions are valid |
-| type-infer                        | Δ Γ e -> t        | Returns the type of the given expression |
+| type-infer                        | Δ Γ e -> t        | Return the type of the given expression |
 | type-check                        | Δ Γ e t           | Checks that `e` can be assigned type `t` |
 | {pos, neg}-{stage, term}          | Δ s e             | Positivity/negativity of stage and term variables (Fig. 2.2) |
 | {pos, neg}-{stage, term}-vector   | Δ V s Θ           | Positivity/negativity of stage and term variables in a sequence of terms given a sequence of polarities (Fig. 2.2) |
@@ -23,3 +23,6 @@
 | check-methods                     | Δ Γ D t Θ (e ...) | Given return type `t` of a `case`, inductive type `D` of the argument to the `case`, parameters `Θ` to `D`, and `case` branches `e`, check that `e` has type `<arguments to constructor for D> -> t` |
 | guard                             | Δ y D f (x ...) e | Guard condition for fixpoint `f` with body `e` |
 | terminates                        | Δ e               | Expression `e` terminates |
+| Γ-in                              | Γ x -> t          | Return the type of the given variable |
+| Δ-type-in                         | Δ D -> t          | Return the type of the given inductive type |
+| Δ-constr-in                       | Δ c -> t          | Return the type of the given constructor |
