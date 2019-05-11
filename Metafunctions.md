@@ -1,2 +1,31 @@
 | Function | Contract | Description |
-| -------- | -------- | ----------- |
+|----------|----------|-------------|
+| select-method | Δ c (e ...) -> e | Given the `i`th of `n` constructors `c` and `n` methods `e`, return the `i`th method |
+| reduce | Δ Γ e -> e | Return the given expression reduced to normal form |
+| split-methods | Δ D (e ...) -> (((x ...) e) ...) | For each `i`th method `e`, call `split-method D n e`, where `n` is the number of arguments in the `i`th constructor |
+| split-method | D n e -> ((x ...) e) | Given a method `λx_1: t_1. ... λx_n: t_n. e`, return `((x_1 ... x_n) e)` |
+| base | S -> S | Return the base stage variable of a given stage expression.
+| erase-to-bare | Δ e -> e | Return the given expression with all stage annotations bare |
+| erase-to-position | Δ s e -> e | Return the given expression with stage annotations changed to `*` if its base was `s` and bare otherwise |
+| Δ-in-dom | Δ D -> #t or #f | Return whether `D ∈ Δ` |
+| Δ-in-constructor-dom | Δ c -> #t or #f | Return whether `c` is the constructor of some inductive type `D ∈ Δ` |
+| Δ-ref-parameter-count | Δ D -> n | Return the number of parameters of the given inductive type |
+| Δ-constructor-ref-parameter-count | Δ c -> n | Return the number of parameters of the given constructor |
+| Δ-constructor-ref-non-parameter-count | Δ c -> n | Return the number of arguments of the given constructor |
+| Δ-ref-polarities | Δ D -> V | Return the vector of polarities of the given inductive type |
+| Δ-key-by-constructor | Δ c -> D | Return the inductive type of the given constructor |
+| Δ-ref-by-constructor | Δ c -> (D : n V t Γ_c) | Return the inductive definition of the given constructor |
+| Δ-ref-constructor-map | Δ D -> ((c : t) ...) | Return a map from constructors to their types for the given inductive type |
+| Δ-ref-constructors | Δ D -> (c ...) | Return a list of constructors of the given inductive type | 
+| Δ-ref-constructor-type | Δ c -> t | Return the type of the given constructor |
+| Δ-ref-index-Ξ | Δ D Θ -> Ξ | Given an inductive type `D: T` and parameter arguments `ps`, return `T` applied to `ps`, leaving a product of the arguments of `D` with a hole at the innermost product body where the type of the fully-applied inductive type should be; e.g. For a sized vector `Vec: Set -> Nat -> Set`, this would be `Πn: Nat. hole` |
+| Δ-constructor-ref-index-Ξ | Δ c Θ -> Ξ | Given a constructor `c: T` and parameter arguments `ps`, return `T` applied to `ps`, leaving a product of the arguments of `D` with a hole at the innermost product body where the fully-applied inductive type should be; e.g. For a sized vector with constructor `cons: (A: Set) -> (n: Nat) -> A -> Vec A n -> Vec A (S n)`, this would be `Πn: Nat. Πa: A. Πv: Vec A n. hole` |
+| take-indicies (sic) | Δ c Θ -> Θ | Given parameters and arguments of a constructor, return only the arguments |
+| take-parameters | Δ D Θ -> Θ | Given parameters and arguments of an inductive type, return only the parameters |
+| Ξ-build | ((x : t) ...) -> Ξ | Given `(x_1 : t_1) ... (x_n : t_n)`, return `Πx_1: t_1. ... Πx_n: t_n. hole` |
+| Ξ-apply | Ξ e -> (in-hole Θ e) | Given `Πx_1: t_1. ... Πx_n: t_n. hole` and an expression `e`, return `Πx_1: t_1. ... Πx_n: t_n. e x_1 ... x_n` |
+| Ξ-flatten | Ξ -> ((x : t) ...) | Given `Πx_1: t_1. ... Πx_n: t_n. hole`, return `(x_1 : t_1) ... (x_n : t_n)` |
+| Ξ-length | Ξ -> n | Return the number of parameters in the given product context |
+| Θ-drop | Θ n -> Θ | Drop the `n` innermost applications |
+| Θ-take | Θ n -> Θ | Take the `n` innermost applications |
+| instantiate | t Θ -> t | Given a product type `Πx_1: t_1. ... Πx_n: t_n. U` and an application context `((@ hole e_1) ... e_n)`, return `U{x_1/e_1, ..., x_n/e_n}` |
