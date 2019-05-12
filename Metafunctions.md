@@ -4,6 +4,8 @@
 | reduce | Δ Γ e -> e | Return the given expression reduced to normal form |
 | split-methods | Δ D (e ...) -> (((x ...) e) ...) | For each `i`th method `e`, call `split-method D n e`, where `n` is the number of arguments in the `i`th constructor |
 | split-method | D n e -> ((x ...) e) | Given a method `λx_1: t_1. ... λx_n: t_n. e`, return `((x_1 ... x_n) e)` |
+| free-variables | Δ e -> (x ...) | Returns the free term variables of an expression (possibly with repeats) |
+| no-free-variables? | Δ e -> #t or #f | Returns whether an expression contains free term variables |
 | base | S -> S | Return the base stage variable of a given stage expression.
 | erase-to-bare | Δ e -> e | Return the given expression with all stage annotations bare |
 | erase-to-position | Δ s e -> e | Return the given expression with stage annotations changed to `*` if its base was `s` and bare otherwise |
