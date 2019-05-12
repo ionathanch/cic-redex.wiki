@@ -1,3 +1,9 @@
+Judgements that will be removed:
+* `strict-positivity-cond` (replaced by `strict-positivity`)
+* `occurs-strictly-positively` (")
+* `nested-positivity-condition` (")
+* `valid-constructors` (replaced by `constructor-type`)
+
 | Rule                              | Contract          | Description |
 |-----------------------------------|-------------------|-------------|
 | <=U                               | U U               | Subsort relations on `Prop`, `Set`, `Type i` |
