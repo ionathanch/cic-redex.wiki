@@ -9,6 +9,7 @@
 | subtype-vector                    | Δ Γ V Θ Θ         | Subtyping rules for a sequence of terms given a sequence of polarities (Fig. 2.1) |
 | valid-polarities                  | n V               | Length of polarities is the same as the number of parameters `n` |
 | valid-parameters                  | Δ n t t           | Parameters of inductive type and constructor match in length and type |
+| constructor-type                  | Δ D t             | Checks that `t` is a constructor type for inductive type `D` (Def. 2.11) |
 | valid-constructors                | Δ Γ               | Type of constructors are valid |
 | wf                                | Δ Γ               | Global declarations are well-formed, i.e. inductive constructions are valid |
 | type-infer                        | Δ Γ e -> t        | Return the type of the given expression |
