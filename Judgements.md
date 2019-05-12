@@ -15,6 +15,7 @@
 | type-check                        | Δ Γ e t           | Checks that `e` can be assigned type `t` |
 | {pos, neg}-{stage, term}          | Δ {s, e} e             | Positivity/negativity of stage and term variables (Fig. 2.2) |
 | {pos, neg}-{stage, term}-vector   | Δ V {s, e} Θ           | Positivity/negativity of stage and term variables in a sequence of terms given a sequence of polarities (Fig. 2.2) |
+| strict-positivity                 | Δ D t             | `D` occurs strictly positively in `t` (Def. 2.10)
 | strict-positivity-cond            | Δ Γ D t           | Constructor type `t` satisfies positivity for inductive type `D` |
 | occurs-strictly-positively        | Δ Γ D t           | Inductive type `D` occurs strictly positively in type `t` |
 | nested-positivity-condition       | Δ Γ D t           | Constructor type `t` of inductive type `D` satisfies nested positivity condition |
