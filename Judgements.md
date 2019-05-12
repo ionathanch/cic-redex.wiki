@@ -18,7 +18,7 @@
 | strict-positivity-cond            | Δ Γ D t           | Constructor type `t` satisfies positivity for inductive type `D` |
 | occurs-strictly-positively        | Δ Γ D t           | Inductive type `D` occurs strictly positively in type `t` |
 | nested-positivity-condition       | Δ Γ D t           | Constructor type `t` of inductive type `D` satisfies nested positivity condition |
-| simple                            | Δ t               | Types of the form Πx_1: t_1. ... Πx_n: t_n. t_(n+1), where t_i are simple types or fully-applied inductive types (Fig. 2.4) |
+| simple                            | Δ t               | Types of the form `Πx_1: t_1. ... Πx_n: t_n. t_(n+1)`, where t_i are simple types or fully-applied inductive types (Fig. 2.4) |
 | simple-vector                     | Δ V Θ             | Given a vector of polarities and a vector of terms, the `i`th term has no free stage variables if the `i`th polarity is invariant, or is simple otherwise (Fig. 2.4) |
 | elimable                          | Δ D U U           | ??? |
 | check-motive                      | Δ Γ t D Θ e       | Given type `t` of the argument to a `case`, inductive type `D` of that argument, parameters `Θ` to `D`, and the type `e` of the `case`, check that the parameter in `e` has type `D` applied to `Θ` |
