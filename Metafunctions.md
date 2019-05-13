@@ -27,6 +27,8 @@
 | Ξ-apply | Ξ e -> (in-hole Θ e) | Given `Πx_1: t_1. ... Πx_n: t_n. hole` and an expression `e`, return `Πx_1: t_1. ... Πx_n: t_n. e x_1 ... x_n` |
 | Ξ-flatten | Ξ -> ((x : t) ...) | Given `Πx_1: t_1. ... Πx_n: t_n. hole`, return `(x_1 : t_1) ... (x_n : t_n)` |
 | Ξ-length | Ξ -> n | Return the number of parameters in the given product context |
+| Ξ-drop | Ξ n -> Ξ | Drop the `n` outermost products |
+| Ξ-take | Ξ n -> Ξ | Take the `n` outermost products |
 | Θ-flatten | Ξ -> ((x : t) ...) | Given `((@ hole e_1) ... e_n)`, return `(e_1 ... e_n)` |
 | Θ-length | Ξ -> n | Return the number of arguments in the given application context |
 | Θ-drop | Θ n -> Θ | Drop the `n` innermost applications |
