@@ -2,7 +2,7 @@ Judgements that will be removed:
 * `strict-positivity-cond` (replaced by `strict-positivity`)
 * `occurs-strictly-positively` (")
 * `nested-positivity-condition` (")
-* `valid-constructors` (replaced by `constructor-type`)
+* `valid-constructors` (replaced by `constructor-type`, `valid-constructor`)
 
 | Rule                              | Contract          | Description |
 |-----------------------------------|-------------------|-------------|
