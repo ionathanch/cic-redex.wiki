@@ -9,7 +9,7 @@
 | full-types-only | e -> #t or #f | Returns whether the inductive types in an expression are annotated with ∞, i.e. are all full types |
 | erase-to-bare | Δ e -> e | Return the given expression with all stage annotations bare |
 | erase-to-position | Δ s e -> e | Return the given expression with stage annotations changed to `*` if its base was `s` and bare otherwise |
-| noninvariant-variables | V ((x : t) ...) -> (x ...) | Given a sequence of polarities and type assignments, return the variables corresponding to (strictly) positive or negative polarities |
+| pos-neg-variables | V ((x : t) ...) -> (x ...) | Given a sequence of polarities and type assignments, return the variables corresponding to positive or negative polarities |
 | strictly-positive-variables | V ((x : t) ...) -> (x ...) | Given a sequence of polarities and type assignments, return the variables corresponding to strictly positive polarities | 
 | Δ-in-dom | Δ D -> #t or #f | Return whether `D ∈ Δ` |
 | Δ-in-constructor-dom | Δ c -> #t or #f | Return whether `c` is the constructor of some inductive type `D ∈ Δ` |
