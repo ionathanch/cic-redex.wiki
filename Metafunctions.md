@@ -24,8 +24,10 @@
 | Δ-ref-constructor-type | Δ c -> t | Return the type of the given constructor |
 | Δ-ref-index-Ξ | Δ D Θ -> Ξ | Given an inductive type `D: T` and parameter arguments `ps`, return `T` applied to `ps`, leaving a product of the arguments of `D` with a hole at the innermost product body where the type of the fully-applied inductive type should be; e.g. For a sized vector `Vec: Set -> Nat -> Set`, this would be `Πn: Nat. hole` |
 | Δ-constructor-ref-index-Ξ | Δ c Θ -> Ξ | Given a constructor `c: T` and parameter arguments `ps`, return `T` applied to `ps`, leaving a product of the arguments of `D` with a hole at the innermost product body where the fully-applied inductive type should be; e.g. For a sized vector with constructor `cons: (A: Set) -> (n: Nat) -> A -> Vec A n -> Vec A (S n)`, this would be `Πn: Nat. Πa: A. Πv: Vec A n. hole` |
-| take-indicies (sic) | Δ D/c Θ -> Θ | Given parameters and arguments of an inductive type or a constructor, return only the arguments |
+| take-indicies (sic) | Δ D/c Θ -> Θ | Given parameters and arguments of an inductive type or a constructor type, return only the arguments |
 | take-parameters | Δ D Θ -> Θ | Given parameters and arguments of an inductive type, return only the parameters |
+| Ξ-take-indices | Δ D/c Ξ -> Ξ | Given parameters and arguments of an inductive type or a constructor type as a product context, return only the arguments |
+| Ξ-take-parameters | Δ D/c Ξ -> Ξ | Given parameters and arguments of an inductive type or a constructor type as a product context, return only the parameters |
 | Ξ-build | ((x : t) ...) -> Ξ | Given `(x_1 : t_1) ... (x_n : t_n)`, return `Πx_1: t_1. ... Πx_n: t_n. hole` |
 | Ξ-apply | Ξ e -> (in-hole Θ e) | Given `Πx_1: t_1. ... Πx_n: t_n. hole` and an expression `e`, return `Πx_1: t_1. ... Πx_n: t_n. e x_1 ... x_n` |
 | Ξ-flatten | Ξ -> ((x : t) ...) | Given `Πx_1: t_1. ... Πx_n: t_n. hole`, return `(x_1 : t_1) ... (x_n : t_n)` |
