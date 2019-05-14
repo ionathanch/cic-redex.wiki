@@ -1,8 +1,8 @@
-Judgements that will be removed:
-* `strict-positivity-cond` (replaced by `strict-positivity`)
+Judgements that have been replaced:
+* `strict-positivity-cond` (by `strict-positivity`)
 * `occurs-strictly-positively` (")
 * `nested-positivity-condition` (")
-* `valid-constructors` (replaced by `constructor-type`, `valid-constructor`)
+* `valid-constructors` (by `constructor-type`, `valid-constructor`)
 
 | Rule                              | Contract          | Description |
 |-----------------------------------|-------------------|-------------|
@@ -17,7 +17,7 @@ Judgements that will be removed:
 | valid-parameters                  | Δ n t t           | Parameters of inductive type and constructor match in length and type |
 | constructor-type                  | Δ D t             | Checks that `t` is a constructor type for inductive type `D` (Def. 2.11) |
 | valid-constructor                 | Δ c               | Constructor definition is valid (Clauses I2, I4, I5, I6, I7, I9) |
-| valid-constructors                | Δ Γ               | Type of constructors are valid |
+| ~valid-constructors~              | Δ Γ               | Type of constructors are valid |
 | wf                                | Δ Γ               | Global declarations are well-formed, i.e. inductive constructions are valid |
 | type-infer                        | Δ Γ e -> t        | Return the type of the given expression |
 | type-check                        | Δ Γ e t           | Checks that `e` can be assigned type `t` |
@@ -27,9 +27,9 @@ Judgements that will be removed:
 | strict-positivity                 | Δ D t             | `D` occurs strictly positively in `t` (Def. 2.10) |
 | strict-positivity-vector          | Δ V D Θ           | `D` occurs strictly positively in each strictly-positive parameter |
 | strict-positivity-product         | Δ x Ξ             | `x` occurs strictly positively in each parameter type |
-| strict-positivity-cond            | Δ Γ D t           | Constructor type `t` satisfies positivity for inductive type `D` |
-| occurs-strictly-positively        | Δ Γ D t           | Inductive type `D` occurs strictly positively in type `t` |
-| nested-positivity-condition       | Δ Γ D t           | Constructor type `t` of inductive type `D` satisfies nested positivity condition |
+| ~strict-positivity-cond~          | Δ Γ D t           | Constructor type `t` satisfies positivity for inductive type `D` |
+| ~occurs-strictly-positively~      | Δ Γ D t           | Inductive type `D` occurs strictly positively in type `t` |
+| ~nested-positivity-condition~     | Δ Γ D t           | Constructor type `t` of inductive type `D` satisfies nested positivity condition |
 | simple                            | Δ t               | Types of the form `Πx_1: t_1. ... Πx_n: t_n. t_(n+1)`, where `t_i` are simple types or fully-applied inductive types (Fig. 2.4) |
 | simple-vector                     | Δ V Θ             | Given a vector of polarities and a vector of terms, the `i`th term has no free stage variables if the `i`th polarity is invariant, or is simple otherwise (Fig. 2.4) |
 | elimable                          | Δ D U U           | ??? |
