@@ -28,6 +28,7 @@
 | take-parameters | Δ D Θ -> Θ | Given parameters and arguments of an inductive type, return only the parameters |
 | Ξ-take-indices | Δ D/c Ξ -> Ξ | Given parameters and arguments of an inductive type or a constructor type as a product context, return only the arguments |
 | Ξ-take-parameters | Δ D/c Ξ -> Ξ | Given parameters and arguments of an inductive type or a constructor type as a product context, return only the parameters |
+| free-variable | (any ...) x -> x | Return a variable name with given name as a prefix, guaranteed to not be bound in any of the given contexts |
 | Ξ-build | ((x : t) ...) -> Ξ | Given `(x_1 : t_1) ... (x_n : t_n)`, return `Πx_1: t_1. ... Πx_n: t_n. hole` |
 | Ξ-apply | Ξ e -> (in-hole Θ e) | Given `Πx_1: t_1. ... Πx_n: t_n. hole` and an expression `e`, return `Πx_1: t_1. ... Πx_n: t_n. e x_1 ... x_n` |
 | Ξ-flatten | Ξ -> ((x : t) ...) | Given `Πx_1: t_1. ... Πx_n: t_n. hole`, return `(x_1 : t_1) ... (x_n : t_n)` |
