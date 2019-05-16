@@ -37,7 +37,8 @@ Judgements that have been replaced:
 | check-methods                     | Δ Γ D t Θ (e ...) | Given return type `t` of a `case`, inductive type `D` of the argument to the `case`, parameters `Θ` to `D`, and `case` branches `e`, check that `e` has type `<arguments to constructor for D> -> t` |
 | guard                             | Δ y D f (x ...) e | Guard condition for fixpoint `f` with body `e` |
 | terminates                        | Δ e               | Expression `e` terminates |
-| full-type                         | d -> D            | Return the name of full inductive types. |
+| full-type                         | d -> D            | Return the name of full inductive type |
+| ind-type                          | d -> D            | Return the name of the given inductive type |
 | Γ-in                              | Γ x -> t          | Return the type of the given variable |
 | Δ-type-in                         | Δ D -> t          | Return the type of the given inductive type |
 | Δ-constr-in                       | Δ c -> t          | Return the type of the given constructor |
