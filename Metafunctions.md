@@ -28,7 +28,7 @@
 | take-parameters | Δ D Θ -> Θ | Given parameters and arguments of an inductive type, return only the parameters |
 | Ξ-take-indices | Δ D/c Ξ -> Ξ | Given parameters and arguments of an inductive type or a constructor type as a product context, return only the arguments |
 | Ξ-take-parameters | Δ D/c Ξ -> Ξ | Given parameters and arguments of an inductive type or a constructor type as a product context, return only the parameters |
-| I@-to-@ | D t -> t | Convert all occurrences of `(I@ D ...)` into the usual applications `(@ D ...)` |
+| take-parameters-indices | Δ D/c (e ...) -> ((e ...) (e ...)) | Given parameters and arguments of an inductive type or a constructor, split them into the parameters and the arguments |
 | free-variable | (any ...) x -> x | Return a variable name with given name as a prefix, guaranteed to not be bound in any of the given contexts |
 | Ξ-build | ((x : t) ...) -> Ξ | Given `(x_1 : t_1) ... (x_n : t_n)`, return `Πx_1: t_1. ... Πx_n: t_n. hole` |
 | Ξ-apply | Ξ e -> (in-hole Θ e) | Given `Πx_1: t_1. ... Πx_n: t_n. hole` and an expression `e`, return `Πx_1: t_1. ... Πx_n: t_n. e x_1 ... x_n` |
@@ -36,10 +36,8 @@
 | Ξ-length | Ξ -> n | Return the number of parameters in the given product context |
 | Ξ-drop | Ξ n -> Ξ | Drop the `n` outermost products |
 | Ξ-take | Ξ n -> Ξ | Take the `n` outermost products |
-| Θ-flatten | Ξ -> ((x : t) ...) | Given `((@ hole e_1) ... e_n)`, return `(e_1 ... e_n)` |
-| Θ-length | Ξ -> n | Return the number of arguments in the given application context |
+| Θ-flatten | Θ -> (e ...) | Given `((@ hole e_1) ... e_n)`, return `(e_1 ... e_n)` |
+| Θ-length | Θ -> n | Return the number of arguments in the given application context |
 | Θ-drop | Θ n -> Θ | Drop the `n` innermost applications |
 | Θ-take | Θ n -> Θ | Take the `n` innermost applications |
-| IΘ-to-Θ | Θ -> Θ | Convert `(I@ ... (I@ hole ...) ...)` into `(@ ... (@ hole ...) ...)` |
-| CΘ-to-Θ | Θ -> Θ | Convert `(C@ ... (C@ hole ...) ...)` into `(@ ... (@ hole ...) ...)` |
 | instantiate | t Θ -> t | Given a product type `Πx_1: t_1. ... Πx_n: t_n. U` and an application context `((@ hole e_1) ... e_n)`, return `U{x_1/e_1, ..., x_n/e_n}` |
