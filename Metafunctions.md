@@ -36,6 +36,7 @@
 | Ξ-length | Ξ -> n | Return the number of parameters in the given product context |
 | Ξ-drop | Ξ n -> Ξ | Drop the `n` outermost products |
 | Ξ-take | Ξ n -> Ξ | Take the `n` outermost products |
+| Θ-build | (e ...) -> Θ | Given `(e_1 ... e_n)`, return `(@ (@ hole e_1) ... e_n)` |
 | Θ-flatten | Θ -> (e ...) | Given `((@ hole e_1) ... e_n)`, return `(e_1 ... e_n)` |
 | Θ-length | Θ -> n | Return the number of arguments in the given application context |
 | Θ-drop | Θ n -> Θ | Drop the `n` innermost applications |
