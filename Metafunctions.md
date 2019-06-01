@@ -16,6 +16,8 @@
 | erase-to-position | Δ s e -> e | Return the given expression with stage annotations changed to `*` if its base was `s` and bare otherwise |
 
 ### `V` Metafunctions
+| Function | Contract | Description |
+|----------|----------|-------------|
 | pos-neg-variables | V ((x : t) ...) -> (x ...) | Given a sequence of polarities and type assignments, return the variables corresponding to positive or negative polarities |
 | strictly-positive-variables | V ((x : t) ...) -> (x ...) | Given a sequence of polarities and type assignments, return the variables corresponding to strictly positive polarities |
 
