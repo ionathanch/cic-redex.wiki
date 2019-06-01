@@ -34,6 +34,8 @@ Judgements that have been replaced:
 | type-check                        | Δ Γ e t           | Checks that `e` can be assigned type `t` |
 
 ### Positivity/Negativity Judgements
+| Rule                              | Contract          | Description |
+|-----------------------------------|-------------------|-------------|
 | {pos, neg}-{stage, term}          | Δ {s, x} e        | Positivity/negativity of stage and term variables (Fig. 2.2) |
 | {pos, neg}-{stage, term}-polarity | Δ v {s, x} e      | Positivity/negativity of stage and term variables in a term given a polarity (Fig. 2.2) |
 | pos-context                       | Δ Γ V (x ...) Ξ   | Positivity of a given sequence of term variables in a context given a sequence of polarities |
