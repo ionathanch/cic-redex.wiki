@@ -12,8 +12,6 @@
 | base | S -> S | Return the base stage variable of a given stage expression.
 | no-free-stage-vars | e -> #t or #f | Returns whether an expression contains free stage variables (i.e. any stage variables, since we have no stage variable contexts) |
 | full-types-only | e -> #t or #f | Returns whether the inductive types in an expression are annotated with ∞, i.e. are all full types |
-| erase-to-bare | Δ e -> e | Return the given expression with all stage annotations bare |
-| erase-to-position | Δ s e -> e | Return the given expression with stage annotations changed to `*` if its base was `s` and bare otherwise |
 
 ### `V` Metafunctions
 | Function | Contract | Description |
