@@ -59,7 +59,7 @@ Judgements that have been replaced:
 ### Case Judgements
 | Rule                              | Contract          | Description |
 |-----------------------------------|-------------------|-------------|
-| elimable                          | Δ D U U           | ??? |
+| elimable                          | Δ D U U           | Allowed elimination sorts (i.e. `Prop` cannot be eliminated to give predicative types) |
 | check-motive                      | Δ Γ t D Θ e       | Given type `t` of the argument to a `case`, inductive type `D` of that argument, parameters `Θ` to `D`, and the type `e` of the `case`, check that the parameter in `e` has type `D` applied to `Θ` |
 | check-methods                     | Δ Γ D t Θ (e ...) | Given return type `t` of a `case`, inductive type `D` of the argument to the `case`, parameters `Θ` to `D`, and `case` branches `e`, check that `e` has type `<arguments to constructor for D> -> t` |
 
